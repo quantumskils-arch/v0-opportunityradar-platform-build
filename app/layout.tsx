@@ -1,20 +1,10 @@
 import type { Metadata } from 'next'
-import { DM_Sans, Syne } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import Script from 'next/script'
 import './globals.css'
 
-const dmSans = DM_Sans({ 
-  subsets: ['latin'],
-  variable: '--font-dm-sans',
-  display: 'swap',
-})
-
-const syne = Syne({ 
-  subsets: ['latin'],
-  variable: '--font-syne',
-  display: 'swap',
-})
+const dmSans = { variable: 'font-dm-sans' }
+const syne = { variable: 'font-syne' }
 
 export const metadata: Metadata = {
   verification: {
@@ -40,7 +30,7 @@ export const metadata: Metadata = {
     description: 'Discover tenders, NGO jobs, grants and scholarships across Uganda, Kenya, Tanzania, Rwanda and Ethiopia.',
     images: [
       {
-        url: '/og-image.png',
+        url: '/og-image.svg',
         width: 1200,
         height: 630,
         alt: 'OpportunityRadar',
@@ -51,7 +41,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'OpportunityRadar - East Africa\'s Opportunity Intelligence Platform',
     description: 'Discover tenders, NGO jobs, grants and scholarships across East Africa.',
-    images: ['/og-image.png'],
+    images: ['/og-image.svg'],
   },
   robots: {
     index: true,

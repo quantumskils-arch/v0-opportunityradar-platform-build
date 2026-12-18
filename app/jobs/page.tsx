@@ -7,7 +7,7 @@ import { WhatsAppButton } from '@/components/whatsapp-button'
 import { OpportunityCard, OpportunityCardSkeleton } from '@/components/opportunity-card'
 import { Pagination } from '@/components/pagination'
 import { EmailSignup } from '@/components/email-signup'
-import { Opportunity, COUNTRIES } from '@/lib/api'
+import { fetchOpportunities, Opportunity, COUNTRIES } from '@/lib/api'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 
@@ -32,20 +32,12 @@ const featuredEmployers = [
 async function JobsGrid({ page, country }: { page: number; country?: string }) {
   const limit = 15
   try {
-    const params = new URLSearchParams({
-      page: page.toString(),
-      limit: limit.toString(),
+    const data = await fetchOpportunities({
+      page,
+      limit,
       category: 'Job',
+      country,
     })
-    if (country) params.set('country', country)
-
-    const res = await fetch(
-      `https://api.opportunityradar.africa/api/opportunities?${params}`,
-      { cache: 'no-store' }
-    )
-
-    if (!res.ok) throw new Error('API error')
-    const data = await res.json()
     const totalPages = Math.ceil(data.total / limit)
 
     return (

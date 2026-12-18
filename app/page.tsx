@@ -26,8 +26,8 @@ async function StatsBar() {
   
   const statItems = [
     { icon: TrendingUp, label: 'Total Opportunities', value: stats.total || '75+' },
-    { icon: Zap, label: 'Added Today', value: (stats as any).addedToday || '12' },
-    { icon: Globe, label: 'Countries', value: (stats as any).countries || 5 },
+    { icon: Zap, label: 'Added Today', value: stats.today || '12' },
+    { icon: Globe, label: 'Countries', value: Object.keys(stats.by_country || {}).length || 5 },
     { icon: Clock, label: 'Updates', value: 'Daily' },
   ]
 
