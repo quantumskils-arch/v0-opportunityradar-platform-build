@@ -25,8 +25,8 @@ async function StatsBar() {
   const stats = await fetchStats()
   
   const statItems = [
-    { icon: TrendingUp, label: 'Total Opportunities', value: stats.total || '75+' },
-    { icon: Zap, label: 'Added Today', value: stats.today || '12' },
+    { icon: TrendingUp, label: 'Total Opportunities', value: stats.total ? stats.total.toLocaleString('en-GB') : '1,100+' },
+    { icon: Zap, label: 'Tenders', value: stats.by_category?.['Government Tender'] ? stats.by_category['Government Tender'].toLocaleString('en-GB') : '600+' },
     { icon: Globe, label: 'Countries', value: Object.keys(stats.by_country || {}).length || 5 },
     { icon: Clock, label: 'Updates', value: 'Daily' },
   ]

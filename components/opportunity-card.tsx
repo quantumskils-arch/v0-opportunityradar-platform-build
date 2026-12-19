@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import { ExternalLink, Clock, Building2, MapPin, X, Calendar, Globe } from 'lucide-react'
-import { type Opportunity, COUNTRY_FLAGS, CATEGORY_COLORS, getDeadlineStatus, formatDeadline } from '@/lib/api'
+import { type Opportunity, COUNTRY_FLAGS, CATEGORY_COLORS, getDeadlineStatus, formatDeadline, resolveOpportunityUrl } from '@/lib/api'
 
 interface OpportunityCardProps {
   opportunity: Opportunity
@@ -102,17 +102,34 @@ const deadlineColors: Record<string, string> = {
           </p>
 
           {/* Apply Button */}
-          
-           {opportunity.url ? (
-            <a href={opportunity.url} target="_blank" rel="noopener noreferrer" className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-3 text-sm font-bold text-white transition hover:bg-emerald-600 active:scale-95">
-              Apply Now
-              <ExternalLink className="h-4 w-4" />
-            </a>
-          ) : (
-            <span className="flex w-full items-center justify-center gap-2 rounded-xl bg-gray-300 px-6 py-3 text-sm font-bold text-gray-500">
-              Link unavailable
-            </span>
-          )}
+          {(() => {
+            const link = resolveOpportunityUrl(opportunity)
+            if (!link.href) {
+              return (
+                <span className="flex w-full items-center justify-center gap-2 rounded-xl bg-gray-300 px-6 py-3 text-sm font-bold text-gray-500">
+                  Link unavailable
+                </span>
+              )
+            }
+            return (
+              <>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-3 text-sm font-bold text-white transition hover:bg-emerald-600 active:scale-95"
+                >
+                  {link.degraded ? 'Find this on the source site' : 'Apply Now'}
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+                {link.degraded && (
+                  <p className="mt-2 text-center text-[11px] leading-snug text-gray-500">
+                    The original link for this notice is no longer available, so this opens a search on the source site.
+                  </p>
+                )}
+              </>
+            )
+          })()}
         </motion.div>
       </motion.div>
     </AnimatePresence>
