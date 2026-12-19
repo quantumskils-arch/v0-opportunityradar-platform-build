@@ -3,7 +3,7 @@ import { Metadata } from 'next'
 import { GraduationCap, Filter, Award } from 'lucide-react'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
-import { WhatsAppButton } from '@/components/whatsapp-button'
+import { TelegramButton } from '@/components/telegram-button'
 import { OpportunityCard, OpportunityCardSkeleton } from '@/components/opportunity-card'
 import { Pagination } from '@/components/pagination'
 import { EmailSignup } from '@/components/email-signup'
@@ -200,7 +200,7 @@ export default async function GrantsPage({ searchParams }: PageProps) {
       </section>
 
       <Footer />
-      <WhatsAppButton />
+      <TelegramButton />
     </div>
   )
 }

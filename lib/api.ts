@@ -90,13 +90,13 @@ export const CATEGORY_COLORS: Record<string, { bg: string; text: string }> = {
 }
 
 // API Functions
-const API_PAGE_LIMIT = 100
 
 async function requestOpportunities(params: {
   page?: number
   limit?: number
   category?: string
   country?: string
+  search?: string
 }): Promise<OpportunitiesResponse> {
   const searchParams = new URLSearchParams()
   if (params.page) searchParams.set('page', params.page.toString())
@@ -105,6 +105,7 @@ async function requestOpportunities(params: {
   if (category) searchParams.set('category', category)
   const country = apiCountry(params.country)
   if (country) searchParams.set('country', country)
+  if (params.search && params.search.trim()) searchParams.set('search', params.search.trim())
 
   const response = await fetch(`${API_BASE_URL}/api/opportunities?${searchParams}`, {
     next: { revalidate: 300 },
@@ -118,62 +119,8 @@ async function requestOpportunities(params: {
   return { ...data, results: (data.results || []).map(normalizeOpportunity) }
 }
 
-// The API ignores keyword parameters, so search is done here over the full
-// result set (fetched in parallel pages and cached for 5 minutes).
-const SEARCH_MAX_RECORDS = 1500
-
-function matchesSearch(opportunity: Opportunity, terms: string[]): boolean {
-  const haystack = [
-    opportunity.title,
-    opportunity.organization,
-    opportunity.source,
-    opportunity.country,
-    opportunity.category,
-    opportunity.summary_json?.summary,
-    opportunity.summary_json?.key_requirements?.join(' '),
-  ]
-    .filter(Boolean)
-    .join(' ')
-    .toLowerCase()
-
-  return terms.every((term) => haystack.includes(term))
-}
-
-async function searchOpportunities(params: {
-  page?: number
-  limit?: number
-  category?: string
-  country?: string
-  search?: string
-}): Promise<OpportunitiesResponse> {
-  const limit = params.limit || 15
-  const page = params.page || 1
-  const terms = (params.search || '')
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(Boolean)
-
-  const first = await requestOpportunities({ page: 1, limit: API_PAGE_LIMIT, category: params.category, country: params.country })
-  const totalAvailable = Math.min(first.total || 0, SEARCH_MAX_RECORDS)
-  const pageCount = Math.max(1, Math.ceil(totalAvailable / API_PAGE_LIMIT))
-
-  const remaining = await Promise.all(
-    Array.from({ length: Math.max(0, pageCount - 1) }, (_, i) =>
-      requestOpportunities({ page: i + 2, limit: API_PAGE_LIMIT, category: params.category, country: params.country }).catch(() => null)
-    )
-  )
-
-  const all = [first, ...remaining.filter(Boolean)].flatMap((r) => (r as OpportunitiesResponse).results)
-  const matched = all.filter((opportunity) => matchesSearch(opportunity, terms))
-  const start = (page - 1) * limit
-
-  return {
-    total: matched.length,
-    page,
-    limit,
-    results: matched.slice(start, start + limit),
-  }
-}
+// The API now supports server-side keyword search (?search=), so no local
+// full-scan filtering is needed.
 
 export async function fetchOpportunities(params: {
   page?: number
@@ -182,35 +129,34 @@ export async function fetchOpportunities(params: {
   country?: string
   search?: string
 }): Promise<OpportunitiesResponse> {
-  if (params.search && params.search.trim()) {
-    return searchOpportunities(params)
-  }
   return requestOpportunities(params)
+}
+
+interface ApiStats {
+  total: number
+  byCategory?: Record<string, number>
+  byCountry?: Record<string, number>
 }
 
 export async function fetchStats(): Promise<Stats> {
   try {
-    const categories = ['Government Tender', 'Grant/Scholarship', 'Job'] as const
-    const countries = ['Uganda', 'Kenya', 'Tanzania', 'Rwanda', 'Ethiopia'] as const
-
-    const [total, ...counts] = await Promise.all([
-      requestOpportunities({ limit: 1 }),
-      ...categories.map((category) =>
-        requestOpportunities({ limit: 1, category }).then((r) => ({ kind: 'category' as const, key: category, total: r.total }))
-      ),
-      ...countries.map((country) =>
-        requestOpportunities({ limit: 1, country }).then((r) => ({ kind: 'country' as const, key: country, total: r.total }))
-      ),
-    ])
+    const response = await fetch(`${API_BASE_URL}/api/stats`, {
+      next: { revalidate: 300 },
+    })
+    if (!response.ok) throw new Error('Failed to fetch stats')
+    const data: ApiStats = await response.json()
 
     const by_category: Record<string, number> = {}
+    for (const [apiCat, count] of Object.entries(data.byCategory || {})) {
+      const uiCat = API_TO_CATEGORY[apiCat] || apiCat
+      by_category[uiCat] = (by_category[uiCat] || 0) + count
+    }
     const by_country: Record<string, number> = {}
-    for (const entry of counts as Array<{ kind: 'category' | 'country'; key: string; total: number }>) {
-      if (entry.kind === 'category') by_category[entry.key] = entry.total
-      else if (entry.total > 0) by_country[entry.key] = entry.total
+    for (const [name, count] of Object.entries(data.byCountry || {})) {
+      if (count > 0) by_country[name] = count
     }
 
-    return { total: total.total || 0, today: 0, by_category, by_country }
+    return { total: data.total || 0, today: 0, by_category, by_country }
   } catch {
     return { total: 0, today: 0, by_category: {}, by_country: {} }
   }

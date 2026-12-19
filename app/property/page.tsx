@@ -2,10 +2,10 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Home, MapPin, Bed, Bath, Square, MessageCircle, Plus, Filter } from 'lucide-react'
+import { Home, MapPin, Bed, Bath, Square, MessageCircle, Plus, Filter, Send } from 'lucide-react'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
-import { WhatsAppButton } from '@/components/whatsapp-button'
+import { TelegramButton } from '@/components/telegram-button'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 
@@ -263,12 +263,12 @@ export default function PropertyPage() {
                         )}
                       </div>
                       <a
-                        href={`https://wa.me/256748556140?text=Hi,%20I'm%20interested%20in:%20${encodeURIComponent(listing.title)}`}
+                        href={`https://t.me/OpportunityRadarAfricaBot`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-card bg-[#25D366] px-3 py-2 text-sm font-medium text-white hover:bg-[#25D366]/90"
+                        className="inline-flex items-center gap-1 rounded-card bg-[#229ED9] px-3 py-2 text-sm font-medium text-white hover:bg-[#229ED9]/90"
                       >
-                        <MessageCircle className="h-4 w-4" />
+                        <Send className="h-4 w-4" />
                         Contact
                       </a>
                     </div>
@@ -356,7 +356,7 @@ export default function PropertyPage() {
       )}
 
       <Footer />
-      <WhatsAppButton />
+      <TelegramButton />
     </div>
   )
 }

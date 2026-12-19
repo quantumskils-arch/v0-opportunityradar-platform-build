@@ -9,7 +9,7 @@ import {
 } from 'lucide-react'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
-import { WhatsAppButton } from '@/components/whatsapp-button'
+import { TelegramButton } from '@/components/telegram-button'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { COUNTRIES, CATEGORIES } from '@/lib/api'
@@ -112,7 +112,7 @@ export default function DashboardPage() {
           </motion.div>
         </div>
         <Footer />
-        <WhatsAppButton />
+        <TelegramButton />
       </div>
     )
   }
@@ -403,7 +403,7 @@ export default function DashboardPage() {
       </div>
 
       <Footer />
-      <WhatsAppButton />
+      <TelegramButton />
     </div>
   )
 }

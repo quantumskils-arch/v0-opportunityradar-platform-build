@@ -1,8 +1,8 @@
 import { Metadata } from 'next'
-import { Mail, MessageCircle, ArrowRight } from 'lucide-react'
+import { Mail, MessageCircle, ArrowRight, Send } from 'lucide-react'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
-import { WhatsAppButton } from '@/components/whatsapp-button'
+import { TelegramButton } from '@/components/telegram-button'
 
 export const metadata: Metadata = {
   title: 'Contact Us - Get in Touch with OpportunityRadar',
@@ -57,23 +57,23 @@ export default function ContactPage() {
               </span>
             </a>
 
-            {/* WhatsApp */}
+            {/* Telegram */}
             <a
-              href="https://wa.me/256748556140"
+              href="https://t.me/OpportunityRadarAfricaBot"
               target="_blank"
               rel="noopener noreferrer"
               className="group rounded-card bg-white p-6 shadow-card transition-all hover:shadow-card-hover"
             >
               <div className="flex h-12 w-12 items-center justify-center rounded-card bg-gray-100">
-                <MessageCircle className="h-6 w-6 text-accent-green" />
+                <Send className="h-6 w-6 text-accent-green" />
               </div>
               <h2 className="mt-4 font-display text-lg font-semibold text-navy group-hover:text-accent-green">
-                WhatsApp
+                Telegram
               </h2>
               <p className="mt-2 text-sm text-muted-text">Chat with us and get free alerts</p>
-              <p className="mt-3 font-medium text-navy">+256 748 556140</p>
+              <p className="mt-3 font-medium text-navy">@OpportunityRadarAfricaBot</p>
               <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent-green">
-                Message on WhatsApp <ArrowRight className="h-4 w-4" />
+                Message on Telegram <ArrowRight className="h-4 w-4" />
               </span>
             </a>
           </div>
@@ -83,14 +83,14 @@ export default function ContactPage() {
             <h2 className="font-display text-lg font-semibold text-navy">About the Operator</h2>
             <p className="mt-3 text-muted-text leading-relaxed">
               OpportunityRadar is operated by <span className="font-semibold text-navy">MARISEN PAGES</span>,
-              a registered business. For all enquiries, please use the email or WhatsApp contact details above.
+              a registered business. For all enquiries, please use the email or Telegram contact details above.
             </p>
           </div>
         </div>
       </section>
 
       <Footer />
-      <WhatsAppButton />
+      <TelegramButton />
     </div>
   )
 }

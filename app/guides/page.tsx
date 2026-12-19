@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { BookOpen, Clock, ArrowRight } from 'lucide-react'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
-import { WhatsAppButton } from '@/components/whatsapp-button'
+import { TelegramButton } from '@/components/telegram-button'
 import { EmailSignup } from '@/components/email-signup'
 import { fetchOpportunities } from '@/lib/api'
 import { OpportunityCard, OpportunityCardSkeleton } from '@/components/opportunity-card'
@@ -207,7 +207,7 @@ export default function GuidesPage() {
       </section>
 
       <Footer />
-      <WhatsAppButton />
+      <TelegramButton />
     </div>
   )
 }

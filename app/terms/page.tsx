@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { FileText } from 'lucide-react'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
-import { WhatsAppButton } from '@/components/whatsapp-button'
+import { TelegramButton } from '@/components/telegram-button'
 
 export const metadata: Metadata = {
   title: 'Terms of Service - OpportunityRadar',
@@ -125,7 +125,7 @@ export default function TermsPage() {
       </section>
 
       <Footer />
-      <WhatsAppButton />
+      <TelegramButton />
     </div>
   )
 }

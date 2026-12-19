@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { Building2, Target, Bell, Wrench, Database, ArrowRight, TrendingUp, Globe, Clock } from 'lucide-react'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
-import { WhatsAppButton } from '@/components/whatsapp-button'
+import { TelegramButton } from '@/components/telegram-button'
 
 export const metadata: Metadata = {
   title: 'About Us - East Africa\'s Opportunity Intelligence Platform',
@@ -151,7 +151,7 @@ export default function AboutPage() {
       </section>
 
       <Footer />
-      <WhatsAppButton />
+      <TelegramButton />
     </div>
   )
 }

@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { FileText, Download, Eye, TrendingUp, Mail, X, Check } from 'lucide-react'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
-import { WhatsAppButton } from '@/components/whatsapp-button'
+import { TelegramButton } from '@/components/telegram-button'
 import { API_BASE_URL } from '@/lib/api'
 
 const pastPapers = [
@@ -166,7 +166,7 @@ export default function PastPapersPage() {
         )}
       </AnimatePresence>
       <Footer />
-      <WhatsAppButton />
+      <TelegramButton />
     </div>
   )
 }

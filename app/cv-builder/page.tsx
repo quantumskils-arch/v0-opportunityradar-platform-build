@@ -6,7 +6,7 @@ import { Metadata } from 'next'
 import { FileText, User, GraduationCap, Briefcase, Sparkles, Download, ChevronRight, ChevronLeft, Check } from 'lucide-react'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
-import { WhatsAppButton } from '@/components/whatsapp-button'
+import { TelegramButton } from '@/components/telegram-button'
 import { PaymentModal } from '@/components/payment-modal'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -487,7 +487,7 @@ export default function CVBuilderPage() {
       />
 
       <Footer />
-      <WhatsAppButton />
+      <TelegramButton />
     </div>
   )
 }

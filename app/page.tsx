@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ArrowRight, TrendingUp, Globe, Clock, Zap } from 'lucide-react'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
-import { WhatsAppButton } from '@/components/whatsapp-button'
+import { TelegramButton } from '@/components/telegram-button'
 import { OpportunityCard, OpportunityCardSkeleton } from '@/components/opportunity-card'
 import { SearchBar } from '@/components/search-bar'
 import { CategoryFilter } from '@/components/category-filter'
@@ -22,11 +22,16 @@ interface PageProps {
 }
 
 async function StatsBar() {
-  const stats = await fetchStats()
-  
+  const [stats, liveCount] = await Promise.all([
+    fetchStats(),
+    fetchOpportunities({ limit: 1 })
+      .then((r) => r.total)
+      .catch(() => 0),
+  ])
+
   const statItems = [
-    { icon: TrendingUp, label: 'Total Opportunities', value: stats.total ? stats.total.toLocaleString('en-GB') : '1,100+' },
-    { icon: Zap, label: 'Tenders', value: stats.by_category?.['Government Tender'] ? stats.by_category['Government Tender'].toLocaleString('en-GB') : '600+' },
+    { icon: TrendingUp, label: 'Opportunities', value: stats.total ? stats.total.toLocaleString('en-GB') : '187,000+' },
+    { icon: Zap, label: 'Live Now', value: liveCount ? liveCount.toLocaleString('en-GB') : '1,000+' },
     { icon: Globe, label: 'Countries', value: Object.keys(stats.by_country || {}).length || 5 },
     { icon: Clock, label: 'Updates', value: 'Daily' },
   ]
@@ -136,12 +141,12 @@ export default async function HomePage({ searchParams }: PageProps) {
               <span className="block text-accent-green">Tender or Grant Again</span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg text-white/80">
-              Get AI-powered job, tender, grant and scholarship alerts across East Africa — delivered daily to your WhatsApp.
+              Get AI-powered job, tender, grant and scholarship alerts across East Africa — delivered daily to your Telegram.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <a href="https://wa.me/256748556140?text=HI" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
-                <Button size="lg" className="w-full bg-[#25D366] text-white hover:bg-[#1ebe5d] text-base font-bold py-6 px-8 shadow-lg">
-                  💬 Start on WhatsApp
+              <a href="https://t.me/OpportunityRadarAfricaBot" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+                <Button size="lg" className="w-full bg-[#229ED9] text-white hover:bg-[#1d8dc4] text-base font-bold py-6 px-8 shadow-lg">
+                  ✈️ Start on Telegram
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </a>
@@ -213,7 +218,7 @@ export default async function HomePage({ searchParams }: PageProps) {
       </div>
 
       <Footer />
-      <WhatsAppButton />
+      <TelegramButton />
     </div>
   )
 }

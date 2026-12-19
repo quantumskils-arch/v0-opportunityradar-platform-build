@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Wrench, FileText, Calculator, Download, X, Printer } from 'lucide-react'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
-import { WhatsAppButton } from '@/components/whatsapp-button'
+import { TelegramButton } from '@/components/telegram-button'
 
 const tools = [
   { id: 'land-agreement', title: 'Land Agreement Generator', description: 'Generate a legal land sale agreement template', icon: FileText, color: 'bg-blue-500' },
@@ -447,7 +447,7 @@ export default function ToolsPage() {
         )}
       </AnimatePresence>
       <Footer />
-      <WhatsAppButton />
+      <TelegramButton />
     </div>
   )
 }

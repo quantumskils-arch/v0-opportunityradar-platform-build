@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ShieldCheck } from 'lucide-react'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
-import { WhatsAppButton } from '@/components/whatsapp-button'
+import { TelegramButton } from '@/components/telegram-button'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy - How OpportunityRadar Handles Your Data',
@@ -174,7 +174,7 @@ export default function PrivacyPage() {
       </section>
 
       <Footer />
-      <WhatsAppButton />
+      <TelegramButton />
     </div>
   )
 }

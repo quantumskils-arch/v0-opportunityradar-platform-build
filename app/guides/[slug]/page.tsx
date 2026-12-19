@@ -3,10 +3,10 @@ import { Suspense } from 'react'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, Clock, Share2, Twitter, Facebook, MessageCircle } from 'lucide-react'
+import { ArrowLeft, Clock, Share2, Twitter, Facebook, MessageCircle, Send } from 'lucide-react'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
-import { WhatsAppButton } from '@/components/whatsapp-button'
+import { TelegramButton } from '@/components/telegram-button'
 import { EmailSignup } from '@/components/email-signup'
 import { fetchOpportunities } from '@/lib/api'
 import { OpportunityCard, OpportunityCardSkeleton } from '@/components/opportunity-card'
@@ -797,12 +797,12 @@ export default async function GuidePage({ params }: PageProps) {
                   Share:
                 </span>
                 <a
-                  href={`https://wa.me/256748556140?text=${encodeURIComponent(guide.title + ' ' + shareUrl)}`}
+                  href={`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(guide.title)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full bg-[#25D366] p-2 text-white hover:bg-[#25D366]/90"
+                  className="rounded-full bg-[#229ED9] p-2 text-white hover:bg-[#229ED9]/90"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <Send className="h-4 w-4" />
                 </a>
                 <a
                   href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(guide.title)}&url=${encodeURIComponent(shareUrl)}`}
@@ -859,7 +859,7 @@ export default async function GuidePage({ params }: PageProps) {
       </section>
 
       <Footer />
-      <WhatsAppButton />
+      <TelegramButton />
     </div>
   )
 }
